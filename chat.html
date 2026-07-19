@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROCAX - الاستفسارات</title>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0A5CB0',
+                        secondary: '#091F44',
+                        accent: '#AAB7C2',
+                        light: '#F1F5F8',
+                        darkText: '#4E5664'
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F1F5F8;
+            color: #4E5664;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Solid Header for better Logo visibility */
+        .header-solid {
+            background-color: #FFFFFF;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Chat Container Styling */
+        .chat-container {
+            background: #FFFFFF;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(9, 31, 68, 0.08);
+            border: 1px solid #E5E7EB;
+            overflow: hidden;
+            height: 75vh; /* Height relative to screen to prevent breaking */
+            min-height: 600px;
+            margin-bottom: 40px;
+        }
+
+        main {
+            flex-grow: 1;
+            padding-top: 120px; /* Space for fixed header */
+        }
+        
+        .footer-logo-wrapper {
+            background: white; 
+            padding: 10px 20px; 
+            border-radius: 12px; 
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 header-solid transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            
+            <!-- Logo - Fixed size to ensure visibility -->
+            <a href="index.html" class="flex items-center">
+                <img src="https://i.postimg.cc/4yZ7GY57/20260718-193938.png" alt="ROCAX Logo" style="height: 55px; width: auto; object-fit: contain;">
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex gap-8 items-center font-bold text-secondary">
+                <a href="index.html" class="hover:text-primary transition duration-300">الرئيسية</a>
+                <a href="projects.html" class="hover:text-primary transition duration-300">المشاريع</a>
+                <a href="about.html" class="hover:text-primary transition duration-300">عنا</a>
+                <a href="chat.html" class="text-primary border-b-2 border-primary pb-1">الاستفسارات</a>
+                <a href="contact.html" class="bg-primary text-white px-6 py-2 rounded-full hover:bg-secondary transition duration-300 shadow-md">تواصل معنا</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-secondary focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div id="mobile-menu" class="hidden bg-white shadow-xl absolute w-full left-0 top-full flex-col text-center divide-y divide-gray-100 border-t">
+            <a href="index.html" class="block py-4 text-secondary hover:text-primary font-bold">الرئيسية</a>
+            <a href="projects.html" class="block py-4 text-secondary hover:text-primary font-bold">المشاريع</a>
+            <a href="about.html" class="block py-4 text-secondary hover:text-primary font-bold">عنا</a>
+            <a href="chat.html" class="block py-4 text-primary font-bold bg-gray-50">الاستفسارات</a>
+            <a href="contact.html" class="block py-4 bg-primary text-white font-bold hover:bg-secondary transition">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container mx-auto px-4 md:px-6">
+            
+            <!-- Page Title -->
+            <div class="text-center mb-8">
+                <h1 class="text-3xl md:text-5xl font-bold text-secondary mb-4">المساعد الذكي ROCAX</h1>
+                <p class="text-lg text-darkText max-w-2xl mx-auto">
+                    نحن هنا للإجابة على كافة استفساراتك حول مشاريعنا، الأسعار، وأنظمة السداد. تفضل بطرح سؤالك الآن.
+                </p>
+                <div class="w-20 h-1 bg-primary mx-auto mt-6 rounded"></div>
+            </div>
+
+            <!-- Chatbot Container -->
+            <div class="chat-container max-w-5xl mx-auto w-full">
+                <iframe 
+                    src="https://www.chatbase.co/chatbot-iframe/F7BsK-BEkMS8t9ogFPzkw" 
+                    width="100%" 
+                    height="100%" 
+                    frameborder="0" 
+                    allow="microphone">
+                </iframe>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white pt-16 pb-8 mt-auto">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Brand Info & Logo -->
+                <div class="md:col-span-1">
+                    <div class="footer-logo-wrapper mb-6">
+                        <img src="https://i.postimg.cc/4yZ7GY57/20260718-193938.png" alt="ROCAX Logo" style="height: 50px; width: auto; object-fit: contain;">
+                    </div>
+                    <p class="text-accent text-sm leading-relaxed mb-6">
+                        ROCAX للتطوير والاستثمار العقاري. نهدف لتقديم أرقى مستويات الحياة العصرية في القاهرة الجديدة بأسلوب مبتكر وموثوق.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white border-b-2 border-primary inline-block pb-1">روابط سريعة</h4>
+                    <ul class="space-y-3 text-accent text-sm font-bold">
+                        <li><a href="index.html" class="hover:text-white transition">الرئيسية</a></li>
+                        <li><a href="projects.html" class="hover:text-white transition">المشاريع</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">عنا</a></li>
+                        <li><a href="chat.html" class="text-white">الاستفسارات</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white border-b-2 border-primary inline-block pb-1">تواصل معنا</h4>
+                    <ul class="space-y-4 text-accent text-sm">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-map-marker-alt text-primary text-lg"></i>
+                            <span>القاهرة الجديدة، التجمع الخامس، مصر</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-primary text-lg"></i>
+                            <span dir="ltr">+20 106 237 2437</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-primary text-lg"></i>
+                            <span>rocaxrealestate@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white border-b-2 border-primary inline-block pb-1">تابعنا</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://www.facebook.com/rocaxrealestate" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/rocax.rs?igsh=ampycDVuZGo2c3o0" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition text-white">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://x.com/RocaxRealEstate" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition text-white">
+                            <i class="fab fa-x-twitter"></i>
+                        </a>
+                        <a href="https://youtube.com/@rocaxrealestate?si=-r8APfyunfDnW0Tp" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition text-white">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://wa.me/201062372437" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition text-white">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-6 text-center text-accent text-sm">
+                <p>&copy; 2026 ROCAX Real Estate. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script for Mobile Menu -->
+    <script>
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+    </script>
+</body>
+</html>

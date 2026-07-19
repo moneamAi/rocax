@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ROCAX | عنا</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0A5CB0',
+                        secondary: '#091F44',
+                        accent: '#AAB7C2',
+                        bgLight: '#F1F5F8',
+                        textDark: '#4E5664'
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            font-family: 'Cairo', sans-serif;
+            color: #4E5664;
+            background-color: #F1F5F8;
+            overflow-x: hidden;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+        
+        /* تأثيرات الناف بار */
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 2px;
+            bottom: -5px; right: 0;
+            background-color: #0A5CB0;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* تأثيرات بطاقات القيم */
+        .value-card {
+            transition: all 0.4s ease;
+        }
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -10px rgba(9, 31, 68, 0.1);
+        }
+        .value-card:hover .icon-wrapper {
+            background-color: #0A5CB0;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white">
+
+    <!-- 1. Header / Navigation -->
+    <header class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="flex-shrink-0">
+                <img src="https://i.postimg.cc/4yZ7GY57/20260718-193938.png" alt="ROCAX Logo" class="h-10 md:h-12 object-contain">
+            </a>
+            
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex gap-8 text-secondary font-semibold text-base lg:text-lg items-center">
+                <a href="index.html" class="nav-link hover:text-primary transition">الرئيسية</a>
+                <a href="projects.html" class="nav-link hover:text-primary transition">المشاريع</a>
+                <a href="about.html" class="nav-link text-primary">عنا</a>
+                <a href="chat.html" class="nav-link hover:text-primary transition">الاستفسارات</a>
+                <a href="contact.html" class="bg-primary text-white px-6 py-2 rounded-full hover:bg-secondary transition shadow-md">تواصل معنا</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-secondary text-2xl focus:outline-none" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden absolute top-full left-0 w-full bg-white shadow-xl hidden flex-col items-center py-6 gap-6 border-t z-50" id="mobile-menu">
+            <a href="index.html" class="text-secondary hover:text-primary font-semibold text-lg">الرئيسية</a>
+            <a href="projects.html" class="text-secondary hover:text-primary font-semibold text-lg">المشاريع</a>
+            <a href="about.html" class="text-primary font-bold text-lg">عنا</a>
+            <a href="chat.html" class="text-secondary hover:text-primary font-semibold text-lg">الاستفسارات</a>
+            <a href="contact.html" class="bg-primary text-white px-8 py-3 rounded-full font-semibold w-3/4 text-center">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- 2. Page Header -->
+    <section class="relative pt-32 pb-20 bg-secondary overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-primary rounded-full opacity-20 -translate-y-1/2 translate-x-1/2 blur-3xl pointer-events-none"></div>
+        <div class="container mx-auto px-4 md:px-6 relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4" data-aos="fade-up">عن ROCAX</h1>
+            <p class="text-accent text-lg md:text-xl max-w-2xl mx-auto font-light" data-aos="fade-up" data-aos-delay="100">
+                نبني مجتمعات تنبض بالحياة، ونرتقي بمفهوم السكن الفاخر لنصنع لك ولعائلتك مستقبلاً مشرقاً.
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. Our Story (من نحن) -->
+    <section class="py-20 md:py-24 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Text Content -->
+                <div class="w-full lg:w-1/2" data-aos="fade-left">
+                    <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-6 border-r-4 border-primary pr-4">من نحن؟</h2>
+                    <p class="text-textDark text-lg leading-relaxed mb-6">
+                        <strong class="text-secondary font-bold" dir="ltr">ROCAX</strong> هي شركة رائدة في مجال الاستثمار والتطوير العقاري، نركز جهودنا على بناء مجتمعات سكنية فاخرة في أرقى مناطق القاهرة الجديدة. 
+                    </p>
+                    <p class="text-textDark text-lg leading-relaxed mb-6">
+                        رؤيتنا لا تقتصر على بناء العقارات، بل نسعى لتلبية احتياجات الباحثين عن التميز والاستقرار، من خلال الجمع بين التصميم المعماري العصري والمرافق المتكاملة لنقدم تجربة سكنية استثنائية تفوق التوقعات.
+                    </p>
+                    <ul class="space-y-4 text-textDark text-lg">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-primary"></i> مجتمعات سكنية فاخرة ومغلقة.</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-primary"></i> تصميمات عصرية تناسب أسلوب الحياة الراقي.</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check-circle text-primary"></i> خدمات متكاملة تلبي كافة احتياجات أسرتك.</li>
+                    </ul>
+                </div>
+                <!-- Image -->
+                <div class="w-full lg:w-1/2 relative" data-aos="fade-right">
+                    <div class="absolute inset-0 bg-primary rounded-2xl transform translate-x-4 translate-y-4 opacity-20"></div>
+                    <img src="https://i.postimg.cc/tJyZbs5F/file-0000000063d881f49ad7456f636fd68d.png" alt="Rocax Story" class="relative z-10 w-full h-auto rounded-2xl shadow-xl object-cover" style="min-height: 400px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Founder Section -->
+    <section class="py-20 bg-bgLight">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="bg-white rounded-3xl shadow-lg p-8 md:p-12 border border-gray-100 overflow-hidden relative" data-aos="fade-up">
+                <!-- Decorative Element -->
+                <div class="absolute top-0 left-0 w-32 h-32 bg-primary/5 rounded-br-full"></div>
+                
+                <h2 class="text-3xl font-bold text-secondary mb-10 text-center border-b-2 border-primary/20 pb-4 inline-block mx-auto w-full max-w-xs">مؤسس الشركة</h2>
+                
+                <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+                    <!-- Founder Image -->
+                    <div class="w-full md:w-1/3 flex justify-center">
+                        <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-white shadow-2xl overflow-hidden z-10 group">
+                            <img src="https://i.postimg.cc/WzQytPd1/file-000000000864720a90b491b1086f93c2(1).png" alt="Abdel Moneim Kaka" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        </div>
+                    </div>
+                    
+                    <!-- Founder Info -->
+                    <div class="w-full md:w-2/3 text-center md:text-right z-10">
+                        <h3 class="text-4xl md:text-5xl font-extrabold text-secondary mb-2" dir="ltr">Abdel Moneim Kaka</h3>
+                        <p class="text-primary font-bold text-lg md:text-xl mb-6 tracking-wide" dir="ltr">Real estate investor and digital marketer</p>
+                        
+                        <div class="bg-bgLight p-6 rounded-2xl border-r-4 border-primary">
+                            <p class="text-textDark text-lg leading-relaxed italic mb-4">
+                                "نؤمن في ROCAX بأن الاستثمار العقاري الحقيقي لا يقاس فقط بقيمة المباني، بل بقيمة الحياة التي نصنعها بداخلها. هدفنا هو تسخير أحدث استراتيجيات التسويق الرقمي والخبرة الاستثمارية لتقديم مشاريع عقارية ترتقي بمستوى المعيشة في مصر وتوفر فرصاً استثمارية آمنة ومربحة لعملائنا."
+                            </p>
+                        </div>
+                        
+                        <!-- Social links for founder -->
+                        <div class="mt-6 flex justify-center md:justify-start gap-4">
+                            <a href="https://www.linkedin.com/in/abdel-moneim-kaka" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-secondary text-white flex items-center justify-center hover:bg-primary transition shadow-md text-xl">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Core Values -->
+    <section class="py-20 md:py-24 bg-white">
+        <div class="container mx-auto px-4 md:px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-4" data-aos="fade-up">قيمنا الأساسية</h2>
+            <p class="text-textDark text-lg max-w-2xl mx-auto mb-16" data-aos="fade-up" data-aos-delay="100">
+                المبادئ التي تقود كل خطوة نخطوها في بناء وتطوير مشاريعنا.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Value 1 -->
+                <div class="value-card bg-bgLight p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+                    <div class="icon-wrapper w-16 h-16 bg-white text-primary text-2xl rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm transition-colors duration-300">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-secondary mb-3">الجودة الفائقة</h4>
+                    <p class="text-textDark text-sm leading-relaxed">
+                        لا نتنازل عن أعلى معايير الجودة في اختيار المواد أو التنفيذ المعماري.
+                    </p>
+                </div>
+
+                <!-- Value 2 -->
+                <div class="value-card bg-bgLight p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+                    <div class="icon-wrapper w-16 h-16 bg-white text-primary text-2xl rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm transition-colors duration-300">
+                        <i class="fa-solid fa-handshake-angle"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-secondary mb-3">الشفافية والثقة</h4>
+                    <p class="text-textDark text-sm leading-relaxed">
+                        نبني علاقات طويلة الأمد مع عملائنا أساسها الصدق والالتزام بالوعود.
+                    </p>
+                </div>
+
+                <!-- Value 3 -->
+                <div class="value-card bg-bgLight p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="300">
+                    <div class="icon-wrapper w-16 h-16 bg-white text-primary text-2xl rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm transition-colors duration-300">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-secondary mb-3">الابتكار</h4>
+                    <p class="text-textDark text-sm leading-relaxed">
+                        نسعى دائماً لتقديم تصميمات عصرية وحلول ذكية تواكب المستقبل.
+                    </p>
+                </div>
+
+                <!-- Value 4 -->
+                <div class="value-card bg-bgLight p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="400">
+                    <div class="icon-wrapper w-16 h-16 bg-white text-primary text-2xl rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm transition-colors duration-300">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-secondary mb-3">الاستدامة</h4>
+                    <p class="text-textDark text-sm leading-relaxed">
+                        نحرص على بناء بيئات خضراء وصديقة للبيئة لضمان صحة مجتمعاتنا.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer class="bg-[#06152F] text-accent pt-16 pb-8 border-t border-white/10">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand Info -->
+                <div>
+                    <img src="https://i.postimg.cc/4yZ7GY57/20260718-193938.png" alt="ROCAX Logo" class="h-12 mb-6 brightness-0 invert">
+                    <p class="text-sm leading-relaxed mb-6">
+                        استثمارات عقارية رائدة في القاهرة الجديدة، نقدم لك الرفاهية والأمان في مجتمعات سكنية متكاملة.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">روابط سريعة</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="hover:text-white transition">الرئيسية</a></li>
+                        <li><a href="projects.html" class="hover:text-white transition">المشاريع</a></li>
+                        <li><a href="about.html" class="text-primary hover:text-white transition">عنا</a></li>
+                        <li><a href="chat.html" class="hover:text-white transition">الاستفسارات</a></li>
+                    </ul>
+                </div>
+
+                <!-- Projects -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">مشاريعنا</h4>
+                    <ul class="space-y-3">
+                        <li><a href="project-hills.html" class="hover:text-white transition" dir="ltr">Rocax Hills</a></li>
+                        <li><a href="project-valley.html" class="hover:text-white transition" dir="ltr">Rocax Valley</a></li>
+                        <li><a href="project-residence.html" class="hover:text-white transition" dir="ltr">Rocax Residence</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Social -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">تواصل معنا</h4>
+                    <ul class="space-y-3 mb-6 text-sm">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-primary"></i> <span dir="ltr">+20 106 237 2437</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-primary"></i> <span dir="ltr">rocaxrealestate@gmail.com</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-primary"></i> القاهرة الجديدة، مصر
+                        </li>
+                    </ul>
+                    <!-- Social Icons -->
+                    <div class="flex gap-4">
+                        <a href="https://www.facebook.com/rocaxrealestate" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-white transition text-lg">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/rocax.rs?igsh=ampycDVuZGo2c3o0" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-white transition text-lg">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://x.com/RocaxRealEstate" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-white transition text-lg">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="text-center border-t border-white/10 pt-8 text-sm">
+                <p>&copy; 2026 ROCAX Real Estate Investments. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 800,
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+            const icon = btn.querySelector('i');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+    </script>
+</body>
+</html>
